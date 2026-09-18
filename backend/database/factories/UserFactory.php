@@ -50,6 +50,26 @@ class UserFactory extends Factory
     }
 
     /**
+     * Назначить роль admin после создания пользователя
+     */
+    public function assignAdmin(): static
+    {
+        return $this->afterCreating(function ($user) {
+            $user->assignRole('admin');
+        });
+    }
+
+    /**
+     * Назначить роль creator после создания пользователя
+     */
+    public function assignCreator(): static
+    {
+        return $this->afterCreating(function ($user) {
+            $user->assignRole('creator');
+        });
+    }
+
+    /**
      * Indicate that the model does not have two-factor authentication configured.
      */
     public function withoutTwoFactor(): static

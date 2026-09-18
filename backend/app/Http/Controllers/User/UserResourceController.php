@@ -23,6 +23,10 @@ class UserResourceController extends Controller
     function __construct(Event $event)
     {
         $this->event = $event;
+
+        $this->middleware('auth');
+        $this->middleware('permission:create users')->only(['create', 'store']);
+        $this->middleware('permission:delete users')->only(['destroy']);
     }
     /**
      * Display a listing of the resource.
@@ -105,6 +109,8 @@ class UserResourceController extends Controller
                 'password' => Hash::make($request->input('password')),
                 'role' => $request->input('role', 'user'),
             ]);
+
+            $user->assignRole('creator');
 
             // Генерация API токена (если используется Sanctum/Passport)
             $token = $user->createToken('api-token')->plainTextToken;
@@ -283,7 +289,7 @@ class UserResourceController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => 'Пользователь восстановлен',
-                'data' => new UserResource($user),
+                'data' => new $user,
             ]);
 
         } catch (\Exception $e) {
@@ -293,5 +299,10 @@ class UserResourceController extends Controller
                 'error' => config('app.debug') ? $e->getMessage() : null
             ], 500);
         }
+    }
+
+    public function getPermissions()
+    {
+
     }
 }

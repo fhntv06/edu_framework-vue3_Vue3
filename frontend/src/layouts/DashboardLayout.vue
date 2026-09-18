@@ -269,6 +269,7 @@ const isActiveLink = (item) => route.path === item.basePath
 const currentUser = computed(() => store.getters.currentUser)
 
 const userInitials = computed(() => {
+  return 'U'
   return currentUser.value?.firstname[0].toUpperCase() || 'U'
 })
 

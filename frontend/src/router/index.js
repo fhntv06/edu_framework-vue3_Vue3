@@ -6,7 +6,6 @@ import {
 } from '@/pages'
 import { DashboardLayout, PostLayout } from '@/layouts'
 import { DashboardIcon, AnalyticsIcon, PostsIcon } from "@/components/UI/icons.js";
-// import AuthStore from '@/stores/auth.js'
 
 const routes = [
   { name: 'Забыли пароль', path: '/forgot-password', component: ForgotPasswordPage, meta: { requiresAuth: false } },
@@ -74,19 +73,5 @@ const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
 })
-
-// Навигационные guard'ы
-// router.beforeEach((to, from, next) => {
-//   const isAuthenticated = AuthStore.getters.isAuthenticated
-//
-//   // Если маршрут требует авторизации и пользователь не авторизован
-//   if (to.meta.requiresAuth && !isAuthenticated) {
-//     return {
-//       path: '/login',
-//       // save the location we were at to come back later
-//       query: { redirect: to.fullPath },
-//     }
-//   }
-// })
 
 export default router

@@ -20,6 +20,13 @@ Route::prefix('auth')->group(function () {
     });
 });
 
+Route::middleware('auth:sanctum')->group(function () {
+    Route::prefix('user')->group(function () {
+        Route::get('permissions', [UserResourceController::class, 'getPermissions']);
+        Route::get('roles', [UserResourceController::class, 'getRoles']);
+    });
+});
+
 Route::resources([
     'users' => UserResourceController::class,
     'posts' => PostResourceController::class,

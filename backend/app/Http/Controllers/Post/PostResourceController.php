@@ -7,8 +7,8 @@ use App\Events\Post\PostDeleted;
 use App\Events\Post\PostGetted;
 use App\Events\Post\PostUpdated;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Post\UserStoreRequest;
-use App\Http\Requests\Post\UserUpdateRequest;
+use App\Http\Requests\Post\PostStoreRequest;
+use App\Http\Requests\Post\PostUpdateRequest;
 use App\Jobs\ProcessPost;
 use App\Models\Post;
 use Illuminate\Http\JsonResponse;
@@ -23,6 +23,8 @@ class PostResourceController extends Controller
     function __construct(Event $event)
     {
         $this->event = $event;
+
+        $this->middleware('auth');
     }
 
     /**
@@ -101,8 +103,10 @@ class PostResourceController extends Controller
      *
      * POST /api/posts
      */
-    public function store(UserStoreRequest $request): JsonResponse
+    public function store(PostStoreRequest $request): JsonResponse
     {
+        $this->authorize('create', Post::class);
+
         $data = $request->validated();
 
         try {
@@ -161,8 +165,10 @@ class PostResourceController extends Controller
      *
      * PUT/PATCH /api/posts/{post}
      */
-    public function update(UserUpdateRequest $request, Post $post): JsonResponse
+    public function update(PostUpdateRequest $request, Post $post): JsonResponse
     {
+        $this->authorize('update', $post);
+
         $data = $request->validated();
 
         try {
@@ -200,6 +206,8 @@ class PostResourceController extends Controller
      */
     public function destroy(Post $post): JsonResponse
     {
+        $this->authorize('delete', $post);
+
         try {
             // Удаление поста
             $post->delete();

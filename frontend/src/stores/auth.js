@@ -2,7 +2,7 @@ export default {
   state: {
     user: null,
     token: localStorage.getItem('auth-token') || null,
-    isAuthenticated: !!localStorage.getItem('auth-token')
+    isAuthenticated: !!localStorage.getItem('auth-token') || false
   },
   mutations: {
     SET_USER(state, user) {
@@ -47,7 +47,10 @@ export default {
     }
   },
   getters: {
-    isAuthenticated: state => state.isAuthenticated,
+    isAuthenticated: state => {
+      console.log(state)
+      return state.isAuthenticated
+    },
     currentUser: state => state.user,
     authToken: state => state.token
   }
